@@ -4,31 +4,27 @@
    ==================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ========== Smooth scroll for anchor links ==========
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', e => {
-      const target = document.querySelector(link.getAttribute('href'));
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
-        // Close mobile menu if open
         closeMobileMenu();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       }
     });
   });
 
   // ========== Navbar scroll effect ==========
   const nav = document.getElementById('navbar');
-  let lastScroll = 0;
-
   window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY;
-    if (currentScroll > 60) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
-    lastScroll = currentScroll;
+    if (!nav) return;
+    nav.classList.toggle('scrolled', window.scrollY > 60);
   }, { passive: true });
 
   // ========== Mobile menu toggle ==========
@@ -38,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeMobileMenu() {
     if (mobileToggle && mobileMenu) {
       mobileToggle.classList.remove('active');
+      mobileToggle.setAttribute('aria-expanded', 'false');
       mobileMenu.classList.remove('open');
       document.body.style.overflow = '';
     }
@@ -47,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileToggle.addEventListener('click', () => {
       const isOpen = mobileToggle.classList.toggle('active');
       mobileMenu.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
       document.body.style.overflow = isOpen ? 'hidden' : '';
     });
 
@@ -57,74 +55,101 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ========== Theme Toggle ==========
   const themeToggle = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       if (isLight) {
         document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'dark');
       } else {
         document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
       }
 
-      // Re-trigger mask animations on theme switch
-      const maskInners = document.querySelectorAll('.mask-inner');
-      maskInners.forEach(inner => {
-        inner.style.animationName = 'none';
-        void inner.offsetWidth; // trigger reflow to restart animation
-        inner.style.animationName = '';
-      });
+      if (!reduceMotion) {
+        const maskInners = document.querySelectorAll('.mask-inner');
+        maskInners.forEach(inner => {
+          inner.style.animation = 'none';
+          void inner.offsetWidth;
+          inner.style.animation = '';
+        });
+      }
     });
   }
 
   // ========== Scroll Velocity Marquee ==========
   const velocityRows = document.querySelectorAll('.scroll-velocity-row');
-  if (velocityRows.length > 0) {
+  if (velocityRows.length > 0 && !reduceMotion) {
     let lastScrollY = window.scrollY;
     let targetVelocity = 0;
     let currentVelocity = 0;
-    
+    let marqueeRaf = 0;
+    let marqueeVisible = true;
+
     window.addEventListener('scroll', () => {
       const currentScrollY = window.scrollY;
       const delta = currentScrollY - lastScrollY;
-      targetVelocity = delta * 0.15; // Sensitivity
+      targetVelocity = delta * 0.15;
       lastScrollY = currentScrollY;
     }, { passive: true });
 
-    velocityRows.forEach(row => {
+    const wrapper = document.querySelector('.scroll-velocity-wrapper');
+    if (wrapper) {
+      const marqueeIO = new IntersectionObserver(([entry]) => {
+        marqueeVisible = entry.isIntersecting && document.visibilityState === 'visible';
+        if (marqueeVisible && !marqueeRaf) marqueeRaf = requestAnimationFrame(animateAll);
+      }, { threshold: 0.01 });
+      marqueeIO.observe(wrapper);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        marqueeVisible = false;
+      }
+    });
+
+    const rowState = Array.from(velocityRows).map(row => {
       const inner = row.querySelector('.scroll-velocity-inner');
-      const spans = inner.querySelectorAll('span');
-      if (!spans.length) return;
-      
+      const spans = inner ? inner.querySelectorAll('span') : [];
+      if (!spans.length) return null;
       const direction = parseFloat(row.getAttribute('data-direction')) || 1;
       const baseSpeed = parseFloat(row.getAttribute('data-speed')) || 1.5;
-      
       let spanWidth = spans[0].offsetWidth;
       let position = direction === 1 ? -spanWidth : 0;
-
       window.addEventListener('resize', () => {
         spanWidth = spans[0].offsetWidth;
+      }, { passive: true });
+      return { inner, direction, baseSpeed, getSpanWidth: () => spanWidth, get position() { return position; }, set position(v) { position = v; } };
+    }).filter(Boolean);
+
+    function animateAll() {
+      marqueeRaf = 0;
+      if (!marqueeVisible) return;
+
+      currentVelocity += (targetVelocity - currentVelocity) * 0.1;
+      targetVelocity *= 0.9;
+
+      rowState.forEach(state => {
+        const spanWidth = state.getSpanWidth();
+        let moveBy = state.direction * state.baseSpeed;
+        moveBy += state.direction * Math.abs(currentVelocity) * 2;
+        state.position += moveBy;
+
+        if (state.position > 0) state.position -= spanWidth;
+        else if (state.position < -spanWidth) state.position += spanWidth;
+
+        state.inner.style.transform = `translate3d(${state.position}px, 0, 0)`;
       });
 
-      function animate() {
-        currentVelocity += (targetVelocity - currentVelocity) * 0.1;
-        targetVelocity *= 0.9;
-        
-        let moveBy = direction * baseSpeed;
-        moveBy += direction * Math.abs(currentVelocity) * 2; 
+      marqueeRaf = requestAnimationFrame(animateAll);
+    }
 
-        position += moveBy;
-        
-        if (position > 0) {
-          position -= spanWidth;
-        } else if (position < -spanWidth) {
-          position += spanWidth;
-        }
-        
-        inner.style.transform = `translate3d(${position}px, 0, 0)`;
-        requestAnimationFrame(animate);
-      }
-      requestAnimationFrame(animate);
-    });
+    marqueeRaf = requestAnimationFrame(animateAll);
   }
 
   // ========== Commit Grid ==========
@@ -133,61 +158,59 @@ document.addEventListener('DOMContentLoaded', () => {
   if (commitGrid && commitTitle) {
     const totalCols = 19;
     const totalRows = 7;
-    
+
     const patterns = [
       {
-        title: "2023",
+        title: '2023',
         grid: [
-          "    #   #  #       ",
-          "    ## ##  #       ",
-          "    # # #  #       ",
-          "    #   #  #       ",
-          "    #   #  #       ",
-          "    #   #  #       ",
-          "    #   #  ####    "
+          '    #   #  #       ',
+          '    ## ##  #       ',
+          '    # # #  #       ',
+          '    #   #  #       ',
+          '    #   #  #       ',
+          '    #   #  #       ',
+          '    #   #  ####    '
         ]
       },
       {
-        title: "2024",
+        title: '2024',
         grid: [
-          "  #   # #    ###   ",
-          "  ##  # #    #  #  ",
-          "  # # # #    #  #  ",
-          "  #  ## #    ###   ",
-          "  #   # #    #     ",
-          "  #   # #    #     ",
-          "  #   # #### #     "
+          '  #   # #    ###   ',
+          '  ##  # #    #  #  ',
+          '  # # # #    #  #  ',
+          '  #  ## #    ###   ',
+          '  #   # #    #     ',
+          '  #   # #    #     ',
+          '  #   # #### #     '
         ]
       },
       {
-        title: "2025",
+        title: '2025',
         grid: [
-          "  #    #    #   #  ",
-          "  #    #    ## ##  ",
-          "  #    #    # # #  ",
-          "  #    #    #   #  ",
-          "  #    #    #   #  ",
-          "  #    #    #   #  ",
-          "  #### #### #   #  "
+          '  #    #    #   #  ',
+          '  #    #    ## ##  ',
+          '  #    #    # # #  ',
+          '  #    #    #   #  ',
+          '  #    #    #   #  ',
+          '  #    #    #   #  ',
+          '  #### #### #   #  '
         ]
       },
       {
-        title: "2026",
+        title: '2026',
         grid: [
-          "     ###    ###    ",
-          "    #   #    #     ",
-          "    #   #    #     ",
-          "    #####    #     ",
-          "    #   #    #     ",
-          "    #   #    #     ",
-          "    #   #   ###    "
+          '     ###    ###    ',
+          '    #   #    #     ',
+          '    #   #    #     ',
+          '    #####    #     ',
+          '    #   #    #     ',
+          '    #   #    #     ',
+          '    #   #   ###    '
         ]
       }
     ];
 
     let currentPatternIdx = 0;
-
-    // Create dots once
     const dots = [];
     for (let c = 0; c < totalCols; c++) {
       dots[c] = [];
@@ -202,33 +225,27 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderPattern(index) {
       const pattern = patterns[index];
       commitTitle.textContent = pattern.title;
-      
+
       for (let c = 0; c < totalCols; c++) {
         for (let r = 0; r < totalRows; r++) {
           const char = pattern.grid[r][c];
           const dot = dots[c][r];
-          
           if (char === '#') {
             dot.className = 'commit-dot active';
           } else {
-            if (Math.random() < 0.05) {
-              dot.className = 'commit-dot active';
-            } else {
-              dot.className = 'commit-dot';
-            }
+            dot.className = Math.random() < 0.05 ? 'commit-dot active' : 'commit-dot';
           }
         }
       }
     }
 
-    // Initial render
     renderPattern(0);
-
-    // Cycle every 3 seconds
-    setInterval(() => {
-      currentPatternIdx = (currentPatternIdx + 1) % patterns.length;
-      renderPattern(currentPatternIdx);
-    }, 3000);
+    if (!reduceMotion) {
+      setInterval(() => {
+        currentPatternIdx = (currentPatternIdx + 1) % patterns.length;
+        renderPattern(currentPatternIdx);
+      }, 3000);
+    }
   }
 
   // ========== Intersection Observer — Reveal animations ==========
@@ -237,22 +254,22 @@ document.addEventListener('DOMContentLoaded', () => {
     '.big-heading, .metric-card, .capability, .validate-row, ' +
     '.process-heading, .process-step, .process-banner, ' +
     '.product-card, .stack-section, .research-card, ' +
-    '.contact-left, .contact-right, .detail-block'
+    '.contact-left, .contact-right, .detail-block, ' +
+    '.achieve-panel, .achievements-lead, .cardA, .cardB'
   );
 
-  revealElements.forEach(el => el.classList.add('reveal'));
+  if (reduceMotion) {
+    revealElements.forEach(el => el.classList.add('visible'));
+  } else {
+    revealElements.forEach(el => {
+      if (!el.classList.contains('achieve-panel')) el.classList.add('reveal');
+    });
 
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -40px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        // Stagger children of same type
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
         const siblings = Array.from(entry.target.parentElement.children).filter(
-          child => child.classList.contains('reveal')
+          child => child.classList.contains('reveal') || child.classList.contains('achieve-panel')
         );
         const index = siblings.indexOf(entry.target);
         const delay = Math.min(index * 80, 400);
@@ -262,90 +279,52 @@ document.addEventListener('DOMContentLoaded', () => {
         }, delay);
 
         observer.unobserve(entry.target);
-      }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
     });
-  }, observerOptions);
 
-  revealElements.forEach(el => observer.observe(el));
+    revealElements.forEach(el => observer.observe(el));
+  }
+
+  // Scroll-driven entry fallback for browsers without animation-timeline
+  if (
+    !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+    !reduceMotion
+  ) {
+    // IntersectionObserver above already covers reveal; kept as explicit fallback path.
+  }
 
   // ========== Animated counter for metrics ==========
   const metricNumbers = document.querySelectorAll('.metric-number');
-
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  metricNumbers.forEach(el => counterObserver.observe(el));
-
-  function animateCounter(el) {
-    const text = el.textContent;
-    // Extract number from the text content (before the unit span)
-    const numberMatch = el.childNodes[0].textContent.trim();
-    const target = parseInt(numberMatch);
-
-    if (isNaN(target)) return;
-
-    const duration = 1200;
-    const startTime = performance.now();
-    const startVal = 0;
-
-    function update(currentTime) {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-
-      // Ease out quad
-      const eased = 1 - (1 - progress) * (1 - progress);
-      const current = Math.round(startVal + (target - startVal) * eased);
-
-      el.childNodes[0].textContent = current;
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      }
-    }
-
-    requestAnimationFrame(update);
-  }
-
-  // ========== Big year counter ==========
-  const bigYear = document.querySelector('.big-year');
-  if (bigYear) {
-    const yearObserver = new IntersectionObserver((entries) => {
+  if (metricNumbers.length && !reduceMotion) {
+    const counterObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          animateYear(entry.target);
-          yearObserver.unobserve(entry.target);
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.5 });
 
-    yearObserver.observe(bigYear);
+    metricNumbers.forEach(el => counterObserver.observe(el));
   }
 
-  function animateYear(el) {
-    const target = parseInt(el.textContent);
+  function animateCounter(el) {
+    const numberMatch = el.childNodes[0].textContent.trim();
+    const target = parseInt(numberMatch, 10);
     if (isNaN(target)) return;
 
-    const duration = 1500;
+    const duration = 1200;
     const startTime = performance.now();
-    const startVal = 2020;
 
     function update(currentTime) {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(startVal + (target - startVal) * eased);
-
-      el.textContent = current;
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      }
+      const eased = 1 - (1 - progress) * (1 - progress);
+      el.childNodes[0].textContent = Math.round(target * eased);
+      if (progress < 1) requestAnimationFrame(update);
     }
 
     requestAnimationFrame(update);
@@ -353,14 +332,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ========== Hover parallax on hero headline ==========
   const heroHeadline = document.querySelector('.hero-headline h1');
-  if (heroHeadline && window.matchMedia('(hover: hover)').matches) {
+  if (heroHeadline && window.matchMedia('(hover: hover)').matches && !reduceMotion) {
     const heroSection = document.querySelector('.hero-section');
-
     heroSection.addEventListener('mousemove', (e) => {
       const rect = heroSection.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-
       heroHeadline.style.transform = `translate(${x * 6}px, ${y * 4}px)`;
     });
 
@@ -379,18 +356,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY + 200;
-
     sections.forEach(section => {
       const sectionTop = section.offsetTop;
       const sectionHeight = section.offsetHeight;
       const sectionId = section.getAttribute('id');
-
       if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
         navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('active');
-          }
+          link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`);
         });
       }
     });

@@ -1,69 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software" data-theme="">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
   <meta name="description"
-    content="Nikhil R — AI Engineer & Systems Builder. I design backend systems, AI pipelines, and the infrastructure between data and decisions.">
+    content="Nikhil R — AI Engineer & Systems Builder. Backend systems, AI pipelines, and the infrastructure between data and decisions.">
+  <meta name="theme-color" content="#0A0A0A">
   <title>Nikhil R — Systems</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-  <!-- ========== NAVBAR ========== -->
   <nav id="navbar">
     <div class="nav-inner">
-      <a href="#" class="nav-logo">Nikhil<span class="accent"> ®</span></a>
+      <a href="#mission" class="nav-logo">Nikhil<span class="accent"> ®</span></a>
       <div class="nav-center">
-        <a href="#" class="nav-brand">Nikhil<span class="accent"> ®</span></a>
+        <a href="#mission" class="nav-brand">Nikhil<span class="accent"> ®</span></a>
         <a href="#mission">Mission</a>
+        <a href="#wins">Wins</a>
+        <a href="#numbers">Numbers</a>
         <a href="#process">Process</a>
         <a href="#products">Products</a>
-        <a href="#numbers">Numbers</a>
-        <a href="#contact" class="nav-cta">Let's talk →</a>
+        <a href="#contact" class="nav-cta">Let's talk</a>
       </div>
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      </button>
-      <button class="mobile-toggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"
+          aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
-    <!-- Mobile Menu -->
-    <div class="mobile-menu">
+    <div class="mobile-menu" id="mobile-menu">
       <a href="#mission">Mission</a>
+      <a href="#wins">Wins</a>
       <a href="#numbers">Numbers</a>
       <a href="#process">Process</a>
       <a href="#products">Products</a>
-      <a href="#contact" class="nav-cta">Let's talk →</a>
+      <a href="#contact" class="nav-cta">Let's talk</a>
     </div>
   </nav>
 
-  <!-- ========== HERO / MISSION ========== -->
+  <!-- ========== HERO ========== -->
   <section id="mission" class="section hero-section">
+    <canvas id="hero-canvas" class="hero-canvas" aria-label="Interactive systems graph. Click a node for details."></canvas>
+    <div class="hero-depth" aria-hidden="true"></div>
+
+    <aside id="node-panel" class="node-panel" hidden>
+      <button type="button" class="node-panel-close" id="node-panel-close" aria-label="Close">×</button>
+      <p class="node-panel-kicker" id="node-panel-kicker"></p>
+      <h2 class="node-panel-title" id="node-panel-title"></h2>
+      <p class="node-panel-body" id="node-panel-body"></p>
+      <a class="node-panel-link" id="node-panel-link" href="#">Open section</a>
+    </aside>
+
+    <p class="node-hint" id="node-hint">Click a node · skills &amp; wins</p>
 
     <div class="hero-layout">
-      <div class="hero-card accent-card">
+      <div class="hero-card accent-card" data-enter>
         <div class="hero-card-inner">
           <p class="hero-card-brand">Nikhil R<span class="accent">®</span></p>
           <p class="hero-card-text">I design and ship backend systems, event-driven services, retrieval-augmented
@@ -78,16 +98,15 @@
         </div>
       </div>
 
-      <div class="hero-headline">
+      <div class="hero-headline" data-enter>
         <h1>
-          <span class="mask-line"><span class="mask-inner" style="animation-delay: 0.1s;">Building</span></span>
-          <span class="mask-line"><span class="mask-inner" style="animation-delay: 0.25s;">bold</span></span>
-          <span class="mask-line"><span class="mask-inner" style="animation-delay: 0.4s;">systems</span></span>
-          <span class="mask-line"><span class="mask-inner" style="animation-delay: 0.55s;">that <span
-                class="hero-italic">scale</span></span></span>
+          <span class="mask-line"><span class="mask-inner">Building</span></span>
+          <span class="mask-line"><span class="mask-inner">bold</span></span>
+          <span class="mask-line"><span class="mask-inner">systems</span></span>
+          <span class="mask-line"><span class="mask-inner">that <span class="hero-italic">scale</span></span></span>
         </h1>
         <div class="hero-cta-row">
-          <a href="#products" class="btn btn-primary">View products →</a>
+          <a href="#products" class="btn btn-primary">View products</a>
           <a href="#contact" class="btn btn-outline">Get in touch</a>
         </div>
       </div>
@@ -96,9 +115,9 @@
     <div class="hero-watermark" aria-hidden="true">nikhil</div>
 
     <div class="hero-socials">
-      <a href="https://www.linkedin.com/in/nikhilr/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <a href="https://www.linkedin.com/in/nikhil11r/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
           <rect x="2" y="9" width="4" height="12"></rect>
           <circle cx="4" cy="4" r="2"></circle>
@@ -106,7 +125,7 @@
       </a>
       <a href="https://github.com/Nikhilsuresh11" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path
             d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
           </path>
@@ -114,7 +133,7 @@
       </a>
       <a href="mailto:nikhilram1010@gmail.com" aria-label="Email">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
           <polyline points="22,6 12,13 2,6"></polyline>
         </svg>
@@ -122,252 +141,80 @@
     </div>
   </section>
 
-
-  <!-- ========== PROCESS (Experience) ========== -->
-  <section id="process" class="section process-section">
+  <!-- ========== WINS ========== -->
+  <section id="wins" class="section achievements-section">
     <div class="section-meta">
-      <span class="section-num"> Process</span>
+      <span class="section-num">Wins</span>
     </div>
     <div class="section-meta-right">
-      <span>Release history — Versioned</span>
+      <span>Forecasts shipped · Systems scaled</span>
     </div>
 
-    <div class="process-layout">
-      <h2 class="process-heading">
-        Where<br>
-        I<br>
-        build.
-      </h2>
+    <h2 class="big-heading">Proof over pitch.</h2>
+    <p class="achievements-lead">Results that moved from model to production — elections called correctly, signature
+      platforms scaled, and finance workflows automated.</p>
 
-      <div class="process-steps">
-        <div class="process-step">
-          <div class="step-row">
-            <span class="step-index">01</span>
-            <div class="step-content">
-              <h3>AI Engineer</h3>
-              <div class="step-org">Infosys</div>
-            </div>
-            <div class="step-version"><span class="version-tag current">v4.0 July 2026 - present</span></div>
-          </div>
-          <p class="step-desc">Building AI-powered enterprise solutions. Designing and deploying production-grade ML
-            models, LLM integrations, and intelligent automation systems at scale.</p>
+    <div class="achievements-stage" data-dealt="type">
+      <article class="achieve-panel" style="--i: 0">
+        <div class="achieve-panel-face">
+          <span class="achieve-mark" aria-hidden="true"></span>
+          <h3>Rajasthan, MP &amp; Chhattisgarh</h3>
+          <p>ML models for demographic and voter-behavior forecasting — correct calls across three states.</p>
+          <ul class="achieve-meta">
+            <li>Machine learning</li>
+            <li>Correct call</li>
+          </ul>
         </div>
+      </article>
 
-        <div class="process-step">
-          <div class="step-row">
-            <span class="step-index">02</span>
-            <div class="step-content">
-              <h3>Software Developer</h3>
-              <div class="step-org">NGP Websmart, Chennai</div>
-            </div>
-            <div class="step-version"><span class="version-tag">v3.0 May 2025 - June 2026</span></div>
-          </div>
-          <p class="step-desc">Modular monolith in AdonisJS, event-driven webhooks, Pub/Sub, zero-downtime migrations.
-            99% uptime across distributed services.</p>
+      <article class="achieve-panel" style="--i: 1">
+        <div class="achieve-panel-face">
+          <span class="achieve-mark" aria-hidden="true"></span>
+          <h3>Tamil Nadu election</h3>
+          <p>AI seat-level forecast called TVK for 100+ seats — the prediction held on results day.</p>
+          <ul class="achieve-meta">
+            <li>AI forecast</li>
+            <li>TVK 100+</li>
+          </ul>
         </div>
+      </article>
 
-        <div class="process-step">
-          <div class="step-row">
-            <span class="step-index">03</span>
-            <div class="step-content">
-              <h3>Software Developer Intern</h3>
-              <div class="step-org">NGP Websmart, Chennai</div>
-            </div>
-            <div class="step-version"><span class="version-tag">v2.0 Dec 2024 - May 2025</span></div>
-            </a>
-          </div>
-          <p class="step-desc">Firebase auth with RBAC, e-signature platform POC, Nuxt.js internal dashboards, LLM
-            framework evaluation for enterprise RAG.</p>
+      <article class="achieve-panel" style="--i: 2">
+        <div class="achieve-panel-face">
+          <span class="achieve-mark" aria-hidden="true"></span>
+          <h3>eSign platform at scale</h3>
+          <p>Multi-provider eSign with routing, retries, and audit trails under production load.</p>
+          <ul class="achieve-meta">
+            <li>Multi-provider</li>
+            <li>Production scale</li>
+          </ul>
         </div>
+      </article>
 
-        <div class="process-step">
-          <div class="step-row">
-            <span class="step-index">04</span>
-            <div class="step-content">
-              <h3>Data Analyst Intern</h3>
-              <div class="step-org">Clever Insight, Ooty</div>
-            </div>
-            <div class="step-version"><span class="version-tag">v1.0 Jul 2023 - Dec 2023</span></div>
-          </div>
-          <p class="step-desc">Election forecasting at 67% accuracy across 3 states. Statistical modeling on voter
-            behavior and demographic patterns. 20% campaign optimization lift.</p>
+      <article class="achieve-panel" style="--i: 3">
+        <div class="achieve-panel-face">
+          <span class="achieve-mark" aria-hidden="true"></span>
+          <h3>Finance team chatbot</h3>
+          <p>Internal LLM chatbot for finance policies, workflows, and ops questions.</p>
+          <ul class="achieve-meta">
+            <li>Internal AI</li>
+            <li>Finance ops</li>
+          </ul>
         </div>
-      </div>
-    </div>
-
-    <!-- <div class="process-banner">
-      <div class="banner-accent">
-        <span class="banner-big">0 → 1</span>
-        <span class="banner-sub">90 days</span>
-      </div>
-      <div class="banner-steps">
-        <div class="banner-step"><span class="bs-num">01</span><span class="bs-label">Validate</span></div>
-        <div class="banner-step"><span class="bs-num">02</span><span class="bs-label">Build</span></div>
-        <div class="banner-step"><span class="bs-num">03</span><span class="bs-label">Launch</span></div>
-      </div>
-    </div> -->
-  </section>
-
-  <!-- ========== PRODUCTS (Projects + Stack) ========== -->
-  <section id="products" class="section products-section">
-    <div class="section-meta">
-      <span class="section-num"> Products</span>
-    </div>
-    <div class="section-meta-right">
-      <span>Shipped &amp; in production</span>
-    </div>
-
-    <h2 class="big-heading">Shipped Projects.</h2>
-
-    <div class="products-grid">
-      <div class="product-card">
-        <div class="product-header">
-          <h3>Portfolio Buzz</h3>
-          <span class="live-badge"><span class="pulse-dot"></span> Live</span>
-        </div>
-        <p class="product-desc">A portfolio analyzer for stocks and mutual funds. Real-time news retrieval through Llama
-          3.3 70B to surface AI-driven investment insight — not just raw numbers.</p>
-        <div class="product-stack">
-          <span>Python</span><span>Flask</span><span>MongoDB</span><span>GROQ</span>
-        </div>
-        <a href="https://portfolio-buzz.vercel.app/" target="_blank" rel="noopener noreferrer" class="product-link"
-          aria-label="View project">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
-
-      <div class="product-card">
-        <div class="product-header">
-          <h3>Enterprise Strategy Synthesis</h3>
-          <span class="live-badge"><span class="pulse-dot"></span> Live</span>
-        </div>
-        <p class="product-desc">Multi-agent research platform. Parallel research, financial, and regulatory agents pull
-          from RAG-powered retrieval and synthesize a consulting-grade report in under 90 seconds.</p>
-        <div class="product-stack">
-          <span>FastAPI</span><span>LangGraph</span><span>Pinecone</span><span>MongoDB</span>
-        </div>
-        <a href="https://enterprise-strategy-synthesis-platform.onrender.com/" target="_blank" rel="noopener noreferrer"
-          class="product-link" aria-label="View project">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
-
-      <div class="product-card">
-        <div class="product-header">
-          <h3>DataViz — Automated Visualization</h3>
-          <span class="live-badge"><span class="pulse-dot"></span> Live</span>
-        </div>
-        <p class="product-desc">Intelligent data visualization platform that automatically generates insights and
-          recommendations for any dataset, reducing manual analysis time by 30%.</p>
-        <div class="product-stack">
-          <span>Flask</span><span>Next.js</span><span>Together AI</span>
-        </div>
-        <a href="https://data-viz-d5vi.vercel.app/" target="_blank" rel="noopener noreferrer" class="product-link"
-          aria-label="View project">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
-
-      <div class="product-card">
-        <div class="product-header">
-          <h3>FinanceWise Decision</h3>
-          <span class="live-badge dim"><span class="pulse-dot dim"></span> Built</span>
-        </div>
-        <p class="product-desc">Financial fraud detection system achieving 98% precision. SMOTE for class imbalance,
-          credit risk analysis, and customer segmentation — improving risk assessment by 25%.</p>
-        <div class="product-stack">
-          <span>Machine Learning</span><span>Streamlit</span><span>Analytics</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stack -->
-    <div class="stack-section">
-      <h3 class="stack-title">Tech stack</h3>
-      <div class="stack-layers">
-        <div class="stack-layer">
-          <span class="layer-label">Languages</span>
-          <div class="layer-chips">
-            <span>Python</span><span>JavaScript</span><span>SQL</span>
-          </div>
-        </div>
-        <div class="stack-layer">
-          <span class="layer-label">Frameworks</span>
-          <div class="layer-chips">
-            <span>Node.js</span><span>AdonisJS</span><span>Flask</span><span>FastAPI</span><span>LangGraph</span><span>Nuxt.js</span>
-          </div>
-        </div>
-        <div class="stack-layer">
-          <span class="layer-label">Data</span>
-          <div class="layer-chips">
-            <span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Pinecone</span><span>Firestore</span><span>Elasticsearch</span>
-          </div>
-        </div>
-        <div class="stack-layer">
-          <span class="layer-label">Cloud</span>
-          <div class="layer-chips">
-            <span>GCP</span><span>AWS
-              S3</span><span>DynamoDB</span><span>Aurora</span><span>Docker</span><span>Firebase</span><span>Git</span>
-          </div>
-        </div>
-        <div class="stack-layer">
-          <span class="layer-label">AI / ML</span>
-          <div class="layer-chips">
-            <span>LLMs</span><span>NLP</span><span>RAG</span><span>Machine Learning</span><span>Generative AI</span><span>Agentic AI</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <div class="stack-section" style="margin-bottom: 48px;">
-      <h3 class="stack-title">Soft skills</h3>
-      <div class="stack-layers">
-        <div class="stack-layer">
-          <span class="layer-label">Interests</span>
-          <div class="layer-chips">
-            <span>Geopolitics</span>
-            <span>Financial Markets</span>
-            <span>Prescriptive Analytics</span>
-            <span>Pattern Recognition</span>
-            <span>Sports</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Research & Education -->
-    <div class="research-section">
-      <div class="research-card">
-        <span class="research-kicker">Education · 2020 – 2025</span>
-        <h3>Integrated M.Sc. in Data Science</h3>
-        <p>Coimbatore Institute of Technology, Coimbatore — CGPA 8.69 / 10.0</p>
-      </div>
-      <div class="research-card">
-        <span class="research-kicker">Publication · 2022</span>
-        <h3>Predictive Analytics</h3>
-        <p>9th International Conference on Business Analytics and Intelligence (ICBAI 2022), IIM Bangalore.</p>
-      </div>
+      </article>
     </div>
   </section>
 
   <!-- ========== NUMBERS ========== -->
   <section id="numbers" class="section numbers-section">
     <div class="section-meta">
-      <span class="section-num"> By the numbers</span>
+      <span class="section-num">By the numbers</span>
     </div>
     <div class="section-meta-right">
       <span>Snapshot — Aug 2026</span>
     </div>
 
-    <div class="scroll-velocity-wrapper">
+    <div class="scroll-velocity-wrapper" aria-hidden="true">
       <div class="scroll-velocity-row" data-direction="-1" data-speed="1.3">
         <div class="scroll-velocity-inner">
           <span>What I built &nbsp;&mdash;&nbsp;</span>
@@ -394,54 +241,27 @@
       </div>
     </div>
 
-    <!-- <div class="metrics-grid">
-      <div class="metric-card">
-        <div class="metric-number">40<span class="metric-unit">%</span></div>
-        <div class="metric-label">Faster processing</div>
-        <div class="metric-sub">automated document workflows</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-number">99<span class="metric-unit">%</span></div>
-        <div class="metric-label">Uptime maintained</div>
-        <div class="metric-sub">across distributed services</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-number">90<span class="metric-unit">s</span></div>
-        <div class="metric-label">Report generation</div>
-        <div class="metric-sub">multi-agent synthesis platform</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-number">8<span class="metric-unit">×</span></div>
-        <div class="metric-label">Delivery speed</div>
-        <div class="metric-sub">ETL pipeline optimization</div>
-      </div>
-    </div> -->
-
     <div class="gridA">
       <div class="cardA">
-        <div class="cardA-idx">01</div>
-        <div class="cardA-icon">◆</div>
+        <div class="cardA-idx">AI / ML</div>
         <h3>AI / ML</h3>
         <p>LLMs, RAG architectures, NLP, multi-agent orchestration, generative AI. From prototype to production-grade AI
           pipelines.</p>
       </div>
       <div class="cardA">
-        <div class="cardA-idx">02</div>
-        <div class="cardA-icon">⚙</div>
+        <div class="cardA-idx">Backend</div>
         <h3>Backend Systems</h3>
         <p>Event-driven microservices, webhooks, Pub/Sub, ETL pipelines. The quiet plumbing that keeps distributed
           systems online.</p>
       </div>
       <div class="cardA">
-        <div class="cardA-idx">03</div>
-        <div class="cardA-icon">☁</div>
+        <div class="cardA-idx">Cloud</div>
         <h3>Cloud &amp; Data</h3>
-        <p>GCP (Cloud Run/Tasks/Scheduler, Pub/Sub, GCS ), AWS (S3, DynamoDB, Aurora), PostgreSQL, Firebase, Pinecone. Infrastructure that scales without breaking.
-        </p>
+        <p>GCP (Cloud Run/Tasks/Scheduler, Pub/Sub, GCS), AWS (S3, DynamoDB, Aurora), PostgreSQL, Firebase, Pinecone.
+          Infrastructure that scales without breaking.</p>
       </div>
       <div class="cardA">
-        <div class="cardA-idx">04</div>
-        <div class="cardA-icon">▤</div>
+        <div class="cardA-idx">Analytics</div>
         <h3>Analytics</h3>
         <p>Statistical modeling, predictive analytics, voter behavior forecasting. Turning messy data into clear
           decisions.</p>
@@ -461,10 +281,10 @@
       <div class="cardB">
         <div class="cardB-tag">AI &amp; RAG pipelines</div>
         <div class="cardB-bignum">3<small>architectures shipped</small></div>
-        <div class="cardB-capline">Agentic AI application, ETL Pipeline and Node RestAPI's</div>
+        <div class="cardB-capline">Agentic AI application, ETL pipeline and Node REST APIs</div>
         <ul class="cardB-bul">
-          <li>Agentic RAG using LangGraph and Elastic Search.</li>
-          <li>ETL pipeline for large datasets using Polars and FastAPI.</li>
+          <li>Agentic RAG using LangGraph and Elasticsearch</li>
+          <li>ETL pipeline for large datasets using Polars and FastAPI</li>
           <li>Document signing workflow using Adonis.js</li>
         </ul>
       </div>
@@ -498,10 +318,243 @@
     </div>
   </section>
 
-  <!-- ========== CONTACT / CTA ========== -->
+  <!-- ========== PROCESS ========== -->
+  <section id="process" class="section process-section">
+    <div class="section-meta">
+      <span class="section-num">Process</span>
+    </div>
+    <div class="section-meta-right">
+      <span>Release history — Versioned</span>
+    </div>
+
+    <div class="process-layout">
+      <h2 class="process-heading">
+        Where<br>
+        I<br>
+        build.
+      </h2>
+
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-row">
+            <span class="step-index" aria-hidden="true">01</span>
+            <div class="step-content">
+              <h3>AI Engineer</h3>
+              <div class="step-org">Infosys</div>
+            </div>
+            <div class="step-version"><span class="version-tag current">v4.0 July 2026 - present</span></div>
+          </div>
+          <p class="step-desc">Building AI-powered enterprise solutions. Designing and deploying production-grade ML
+            models, LLM integrations, and intelligent automation systems at scale.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-row">
+            <span class="step-index" aria-hidden="true">02</span>
+            <div class="step-content">
+              <h3>Freelance · Product Engineer</h3>
+              <div class="step-org">VelonLabs</div>
+            </div>
+            <div class="step-version"><span class="version-tag current">v4.1 Freelance</span></div>
+          </div>
+          <p class="step-desc">Build client products end to end from requirements — APIs, integrations, and deployments
+            owned through ship and handoff.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-row">
+            <span class="step-index" aria-hidden="true">03</span>
+            <div class="step-content">
+              <h3>Software Developer</h3>
+              <div class="step-org">NGP Websmart, Chennai</div>
+            </div>
+            <div class="step-version"><span class="version-tag">v3.0 May 2025 - June 2026</span></div>
+          </div>
+          <p class="step-desc">Modular monolith in AdonisJS, event-driven webhooks, Pub/Sub, zero-downtime migrations.
+            99% uptime across distributed services.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-row">
+            <span class="step-index" aria-hidden="true">04</span>
+            <div class="step-content">
+              <h3>Software Developer Intern</h3>
+              <div class="step-org">NGP Websmart, Chennai</div>
+            </div>
+            <div class="step-version"><span class="version-tag">v2.0 Dec 2024 - May 2025</span></div>
+          </div>
+          <p class="step-desc">Firebase auth with RBAC, e-signature platform POC, Nuxt.js internal dashboards, LLM
+            framework evaluation for enterprise RAG.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-row">
+            <span class="step-index" aria-hidden="true">05</span>
+            <div class="step-content">
+              <h3>Data Analyst Intern</h3>
+              <div class="step-org">Clever Insight, Ooty</div>
+            </div>
+            <div class="step-version"><span class="version-tag">v1.0 Jul 2023 - Dec 2023</span></div>
+          </div>
+          <p class="step-desc">Election forecasting at 67% accuracy across 3 states. Statistical modeling on voter
+            behavior and demographic patterns. 20% campaign optimization lift.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCTS ========== -->
+  <section id="products" class="section products-section">
+    <div class="section-meta">
+      <span class="section-num">Products</span>
+    </div>
+    <div class="section-meta-right">
+      <span>Shipped &amp; in production</span>
+    </div>
+
+    <h2 class="big-heading">Shipped Projects.</h2>
+
+    <div class="products-grid">
+      <article class="product-card">
+        <div class="product-header">
+          <h3>Portfolio Buzz</h3>
+          <span class="live-badge"><span class="pulse-dot" aria-hidden="true"></span> Live</span>
+        </div>
+        <p class="product-desc">A portfolio analyzer for stocks and mutual funds. Real-time news retrieval through Llama
+          3.3 70B to surface AI-driven investment insight — not just raw numbers.</p>
+        <div class="product-stack">
+          <span>Python</span><span>Flask</span><span>MongoDB</span><span>GROQ</span>
+        </div>
+        <a href="https://portfolio-buzz.vercel.app/" target="_blank" rel="noopener noreferrer" class="product-link"
+          aria-label="Open Portfolio Buzz">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+      </article>
+
+      <article class="product-card">
+        <div class="product-header">
+          <h3>Enterprise Strategy Synthesis</h3>
+          <span class="live-badge"><span class="pulse-dot" aria-hidden="true"></span> Live</span>
+        </div>
+        <p class="product-desc">Multi-agent research platform. Parallel research, financial, and regulatory agents pull
+          from RAG-powered retrieval and synthesize a consulting-grade report in under 90 seconds.</p>
+        <div class="product-stack">
+          <span>FastAPI</span><span>LangGraph</span><span>Pinecone</span><span>MongoDB</span>
+        </div>
+        <a href="https://enterprise-strategy-synthesis-platform.onrender.com/" target="_blank" rel="noopener noreferrer"
+          class="product-link" aria-label="Open Enterprise Strategy Synthesis">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+      </article>
+
+      <article class="product-card">
+        <div class="product-header">
+          <h3>DataViz — Automated Visualization</h3>
+          <span class="live-badge"><span class="pulse-dot" aria-hidden="true"></span> Live</span>
+        </div>
+        <p class="product-desc">Intelligent data visualization platform that automatically generates insights and
+          recommendations for any dataset, reducing manual analysis time by 30%.</p>
+        <div class="product-stack">
+          <span>Flask</span><span>Next.js</span><span>Together AI</span>
+        </div>
+        <a href="https://data-viz-d5vi.vercel.app/" target="_blank" rel="noopener noreferrer" class="product-link"
+          aria-label="Open DataViz">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H5M12 4v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+      </article>
+
+      <article class="product-card">
+        <div class="product-header">
+          <h3>FinanceWise Decision</h3>
+          <span class="live-badge dim"><span class="pulse-dot dim" aria-hidden="true"></span> Built</span>
+        </div>
+        <p class="product-desc">Financial fraud detection system achieving 98% precision. SMOTE for class imbalance,
+          credit risk analysis, and customer segmentation — improving risk assessment by 25%.</p>
+        <div class="product-stack">
+          <span>Machine Learning</span><span>Streamlit</span><span>Analytics</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="stack-section">
+      <h3 class="stack-title">Tech stack</h3>
+      <div class="stack-layers">
+        <div class="stack-layer">
+          <span class="layer-label">Languages</span>
+          <div class="layer-chips">
+            <span>Python</span><span>JavaScript</span><span>SQL</span>
+          </div>
+        </div>
+        <div class="stack-layer">
+          <span class="layer-label">Frameworks</span>
+          <div class="layer-chips">
+            <span>Node.js</span><span>AdonisJS</span><span>Flask</span><span>FastAPI</span><span>LangGraph</span><span>Nuxt.js</span>
+          </div>
+        </div>
+        <div class="stack-layer">
+          <span class="layer-label">Data</span>
+          <div class="layer-chips">
+            <span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Pinecone</span><span>Firestore</span><span>Elasticsearch</span>
+          </div>
+        </div>
+        <div class="stack-layer">
+          <span class="layer-label">Cloud</span>
+          <div class="layer-chips">
+            <span>GCP</span><span>AWS S3</span><span>DynamoDB</span><span>Aurora</span><span>Docker</span><span>Firebase</span><span>Git</span>
+          </div>
+        </div>
+        <div class="stack-layer">
+          <span class="layer-label">AI / ML</span>
+          <div class="layer-chips">
+            <span>LLMs</span><span>NLP</span><span>RAG</span><span>Machine Learning</span><span>Generative AI</span><span>Agentic AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack-section stack-section--soft">
+      <h3 class="stack-title">Soft skills</h3>
+      <div class="stack-layers">
+        <div class="stack-layer">
+          <span class="layer-label">Interests</span>
+          <div class="layer-chips">
+            <span>Geopolitics</span>
+            <span>Financial Markets</span>
+            <span>Prescriptive Analytics</span>
+            <span>Pattern Recognition</span>
+            <span>Sports</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="research-section">
+      <div class="research-card">
+        <span class="research-kicker">Education · 2020 – 2025</span>
+        <h3>Integrated M.Sc. in Data Science</h3>
+        <p>Coimbatore Institute of Technology, Coimbatore — CGPA 8.69 / 10.0</p>
+      </div>
+      <div class="research-card">
+        <span class="research-kicker">Publication · 2022</span>
+        <h3>Predictive Analytics</h3>
+        <p>9th International Conference on Business Analytics and Intelligence (ICBAI 2022), IIM Bangalore.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
   <section id="contact" class="section contact-section">
     <div class="section-meta">
-      <span class="section-num">04 — Contact</span>
+      <span class="section-num">Contact</span>
     </div>
 
     <div class="contact-layout">
@@ -509,49 +562,28 @@
         <h2 class="contact-heading">
           Ready<br>to build?
         </h2>
-        <p class="contact-sub">If you're 0 → 1 with conviction, I want to hear from you.
-        </p>
+        <p class="contact-sub">If you're 0 → 1 with conviction, I want to hear from you.</p>
         <div class="contact-pills">
           <a href="mailto:nikhilram1010@gmail.com" class="contact-pill">nikhilram1010@gmail.com</a>
           <a href="tel:+919344031768" class="contact-pill">+91 93440 31768</a>
-          <a href="Nikhil_Resume.pdf" download class="contact-pill">Download Resume ↓</a>
+          <a href="Nikhil_Resume.pdf" download class="contact-pill">Download Resume</a>
         </div>
       </div>
       <div class="contact-right">
-        <a href="mailto:nikhilram1010@gmail.com" class="big-cta-btn">Let's talk →</a>
+        <a href="mailto:nikhilram1010@gmail.com" class="big-cta-btn">Let's talk</a>
       </div>
     </div>
     <div class="contact-watermark" aria-hidden="true">Nikhil</div>
   </section>
 
-  <!-- ========== FOOTER ========== -->
   <footer>
-    <!-- <div class="footer-inner">
-      <div class="footer-left">
-        <span class="footer-brand">Nikhil<span class="accent"> ®</span></span>
-        <span class="footer-sep">//</span>
-        <span class="footer-meta">Est. 2023</span>
-        <span class="footer-sep">//</span>
-        <span class="footer-meta">AI Engineer &amp; Systems Builder</span>
-      </div> -->
-    <!-- <div class="footer-links">
-        <a href="#mission">Mission</a>
-        <a href="#numbers">Numbers</a>
-        <a href="#process">Process</a>
-        <a href="#products">Products</a>
-        <a href="#contact">Let's talk</a>
-        <a href="https://www.linkedin.com/in/nikhil11r/" target="_blank">LinkedIn ↗</a>
-        <a href="https://github.com/nikhilsuresh11" target="_blank">GitHub ↗</a>
-      </div>
-    </div> -->
-
-    
-    <div class="footer-bottom" style="border-top: none; padding-top: 0; margin-bottom: 0;">
+    <div class="footer-bottom">
       <span>© 2026 Nikhil R. All rights reserved.</span>
       <span>Chennai, India</span>
     </div>
   </footer>
 
+  <script type="module" src="scene.js"></script>
   <script src="script.js"></script>
 </body>
 
